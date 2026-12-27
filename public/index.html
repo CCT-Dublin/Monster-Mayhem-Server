@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- lang=en is used to specify the language of the HTML document. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monster Mayhem</title>
+  <!-- Links the external CSS file to the HTML document. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Monster Mayhem</h1>
+  <!-- Set a subtitle/tagline for the game. -->
+  <p id="tagline">Who will eliminate all first? hahaha</p>
+  <!-- Set the status update from the server by polling dynamically. -->
+  <h2 id="status">Connect to server to play!</h2>
+
+  <!-- The id attribute is used to uniquely identify this element -->
+  <button id="restartBtn">Restart Game</button>
+
+  <!--The div element is used to create the game board -->
+  <div id="board"></div>
+
+  <!--This links the external JavaScript file to the HTML document -->
+  <script src="script.js"></script>
+</body>
+</html>
