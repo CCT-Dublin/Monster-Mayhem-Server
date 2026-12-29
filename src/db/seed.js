@@ -18,7 +18,7 @@ const defaultUsers = [
   {
     username: "Mod_user",
     email: "mod@example.com",
-    password: "Password123",
+    password: "Password123!",
     role: "Moderator",
   }
 ];
@@ -34,7 +34,7 @@ async function runSeed() {
         `
         INSERT INTO users (username, email, password_hash, role, is_suspended)
         VALUES (:username, :email, :passwordHash, :role, 0)
-        ON DUPLICATE KEY UPDATE role = VALUE(roles)
+        ON DUPLICATE KEY UPDATE role = VALUES(role)
         `,
         {
           username: user.username,
@@ -54,7 +54,7 @@ async function runSeed() {
     );
     console.log("Seed data inserted successfully!");
   } catch (error) {
-    console.error("Error running seed: ". error);
+    console.error("Error running seed: ", error);
   } finally {
     await pool.end();
   }
