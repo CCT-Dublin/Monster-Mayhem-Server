@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- lang=en is used to specify the language of the HTML document. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -15,12 +14,10 @@
   <!-- Set the status update from the server by polling dynamically. -->
   <h2 id="status">Connect to server to play!</h2>
 
-  <!-- The id attribute is used to uniquely identify this element -->
-  <button id="restartBtn">Restart Game</button>
+  <button id="pollBtn" type="button">Refresh State</button>
 
   <!--The div element is used to create the game board -->
   <div id="board"></div>
-
   <!--This links the external JavaScript file to the HTML document -->
   <script src="script.js"></script>
 </body>
