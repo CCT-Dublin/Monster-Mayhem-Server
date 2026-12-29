@@ -13,7 +13,7 @@ export function calculateTurnOrder (players, alivePieces) {
       }
     }
     return {
-      userID: player.user_id,
+      userId: player.user_id,
       monsterCount: count,
       // Random number to break ties.
       randomTieBreaker: Math.random(),
@@ -29,5 +29,5 @@ export function calculateTurnOrder (players, alivePieces) {
   });
 
   // Return only the list of user IDs in order.
-  return playerCounts.map((item) => item.userID);
+  return playerCounts.map((item) => item.userId);
 }
