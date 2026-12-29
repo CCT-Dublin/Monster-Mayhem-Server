@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 -- Games table: stores matches settings, current status, turn order, and winner.
-CREATE TABLE IF NOT EXISTS game (
+CREATE TABLE IF NOT EXISTS games (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(100) NOT NULL,
   max_players TINYINT UNSIGNED NOT NULL,
@@ -27,4 +27,38 @@ CREATE TABLE IF NOT EXISTS game (
   CONSTRAINT fk_games_creator FOREIGN KEY (created_by) REFERENCES users(id),
   CONSTRAINT fk_games_turn_user FOREIGN KEY (current_turn_user_id) REFERENCES users(id),
   CONSTRAINT fk_games_winner FOREIGN KEY (winner_user_id re) REFERENCES users(id)
+);
+
+/* Game players table: links users to games (many-to-many) and tracks their board side
+and eliminations. */
+CREATE TABLE IF NOT EXISTS game_players (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  game_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  board_edge ENUM("Top", "Bottom", "Left", "right") NOT NULL,
+  eliminated_count TINYINT(1) NOT NULL DEFAULT 0,
+  is_eliminated TINYINT(1) NOT NULL DEFAULT 0,
+  has_acted_this_round TINYINT(1) NOT NULL DEFAULT 0,
+  placed_this_turn TINYINT(1) NOT NULL DEFAULT 0,
+  joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_game_user (game_id, user_id),
+  UNIQUE KEY uq_game_edge (game_id, board_edge),
+  CONSTRAINT fk_gp_game FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE,
+  CONSTRAINT fk_gp_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Pieces table: stores each monster on the 10X10 board, its owner, position, an move status.
+CREATE TABLE IF NOT EXISTS pieces (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  game_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  monster_type ENUM("Vampire", "Werewolf", "Ghost") NOT NULL,
+  row_pos TINYINT UNSIGNED NOT NULL,
+  col_pos TINYINT UNSIGNED NOT NULL,
+  can_move TINYINT(1) NOT NULL DEFAULT 0,
+  placed_on_round INT UNSIGNED NOT NULL,
+  is_alive TINYINT(1) NOT NULL DEFAULT 1,
+  CONSTRAINT fk_pieces_game FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE,
+  CONSTRAINT fk_pieces_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  INDEX idx_pieces_game_alive (game_id, is_alive)
 );
