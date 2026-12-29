@@ -23,7 +23,7 @@ const defaultUsers = [
   }
 ];
 
-// §insert the seed users and create their initial statistics rows.
+// Insert the seed users and create their initial statistics rows.
 async function runSeed() {
   try {
     for (let i = 0; i < defaultUsers.length; i++) {

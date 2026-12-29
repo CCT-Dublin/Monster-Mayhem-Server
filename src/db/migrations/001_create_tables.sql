@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS game_players (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   game_id INT UNSIGNED NOT NULL,
   user_id INT UNSIGNED NOT NULL,
-  board_edge ENUM("Top", "Bottom", "Left", "right") NOT NULL,
+  board_edge ENUM("Top", "Bottom", "Left", "Right") NOT NULL,
   eliminated_count TINYINT(1) NOT NULL DEFAULT 0,
   is_eliminated TINYINT(1) NOT NULL DEFAULT 0,
   has_acted_this_round TINYINT(1) NOT NULL DEFAULT 0,
