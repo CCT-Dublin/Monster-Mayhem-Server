@@ -1,5 +1,5 @@
 import mysql from  "mysql2/promise";
-import { env } from "./env.js";
+import {env} from "./env.js";
 
 // Create a MySQL connection pool using the environment settings.
 export const pool = mysql.createPool({
@@ -12,6 +12,7 @@ export const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   namedPlaceholders: true,
+  allowPublicKeyRetrieval: true,
 });
 
 // Test if the database connection works when the server starts.

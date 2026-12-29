@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS games (
   finished_at TIMESTAMP NULL,
   CONSTRAINT fk_games_creator FOREIGN KEY (created_by) REFERENCES users(id),
   CONSTRAINT fk_games_turn_user FOREIGN KEY (current_turn_user_id) REFERENCES users(id),
-  CONSTRAINT fk_games_winner FOREIGN KEY (winner_user_id re) REFERENCES users(id)
+  CONSTRAINT fk_games_winner FOREIGN KEY (winner_user_id) REFERENCES users(id)
 );
 
 /* Game players table: links users to games (many-to-many) and tracks their board side
