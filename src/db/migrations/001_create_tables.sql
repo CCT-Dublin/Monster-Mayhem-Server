@@ -62,3 +62,33 @@ CREATE TABLE IF NOT EXISTS pieces (
   CONSTRAINT fk_pieces_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   INDEX idx_pieces_game_alive (game_id, is_alive)
 );
+
+-- Moves table: records every action and combat result for game history and replay.
+CREATE TABLE IF NOT EXISTS moves(
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  game_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  round_number INT UNSIGNED NOT NULL,
+  action_type ENUM("Place", "Move", "End turn", "Forfeit end") NOT NULL,
+  piece_id INT UNSIGNED NULL,
+   monster_type ENUM("Vampire", "Werewolf", "Ghost") NULL,
+   from_row TINYINT UNSIGNED NULL,
+   from_col TINYINT UNSIGNED NULL,
+   to_row TINYINT UNSIGNED NULL,
+   to_col TINYINT UNSIGNED NULL,
+   combat_summary_json JSON NULL,
+   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+   CONSTRAINT fk_moves_game FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE,
+   CONSTRAINT fk_moves_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+   CONSTRAINT fk_moves_piece FOREIGN KEY (piece_id) REFERENCES pieces(id) ON DELETE CASCADE
+);
+
+-- Statistics table: stores total games played, wins, and losses for each user.
+CREATE TABLE IF NOT EXISTS statistics (
+  user_id INT UNSIGNED PRIMARY KEY,
+  games_played INT UNSIGNED NOT NULL DEFAULT 0,
+  wins INT UNSIGNED NOT NULL DEFAULT 0,
+  losses INT UNSIGNED NOT NULL DEFAULT 0,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_status_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
